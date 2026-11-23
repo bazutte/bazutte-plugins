@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.7 — 2026-11-23
+
+- Use `get_channel_ranking` for last week's subscriber growth ranking and `get_subscriber_growth_report` for the published monthly subscriber growth report, and link the public pages they return.
+
 ## 0.9.6 — 2026-11-14
 
 - Read a channel's posts from every period with `get_channel_videos`, and fetch specific posts by `filters.video_ids`.
