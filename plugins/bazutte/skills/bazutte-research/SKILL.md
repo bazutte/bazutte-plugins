@@ -1,6 +1,6 @@
 ---
 name: bazutte-research
-description: BazutteのMCPでYouTubeの伸びている動画を探し、競合や自分のチャンネルを比較・分析し、企画の根拠を調べる。動画ランキング、競合・関連・類似チャンネルの比較、チャンネルURL・@handle・チャンネルID・旧チャンネル名からの調査、直近の投稿、チャンネル内で普段より伸びた投稿、公開から時間が経っても伸び続けている投稿（長期再生）、直近30日の再生数・登録者数の増分、先週の登録者ランキング、月ごとの登録者の伸び率レポート、キーワードの流行、チャンネル名の変更、BAN・復旧の履歴とBANリスク、BAN・改名の週次・月次レポート、全取得項目を残す資料、サムネイル・拡散率・ヒットスコア付きの一覧を求める依頼で使う。Bazutteでできること、使い方、利用枠の質問にも対応する。
+description: BazutteのMCPでYouTubeの伸びている動画を探し、競合や自分のチャンネルを比較・分析し、企画の根拠を調べる。動画ランキング、競合・関連・類似チャンネルの比較、チャンネルURL・@handle・チャンネルID・旧チャンネル名からの調査、直近の投稿、チャンネル内で普段より伸びた投稿、公開から時間が経っても伸び続けている投稿（長期再生）、直近30日の再生数・登録者数の増分、先週の登録者ランキング、月ごとの登録者の伸び率レポート、キーワードの流行と期間のまとめ、動画の概要欄、公開後の初速、保存した絞り込みの条件、チャンネル名の変更、BAN・復旧の履歴とBANリスク、BAN・改名の週次・月次レポート、全取得項目を残す資料、サムネイル・拡散率・ヒットスコア付きの一覧を求める依頼で使う。Bazutteでできること、使い方、利用枠の質問にも対応する。
 ---
 
 # BazutteでYouTubeを調べる
@@ -17,16 +17,18 @@ description: BazutteのMCPでYouTubeの伸びている動画を探し、競合�
 
 | 目的 | 調べ方と比較の観点 |
 | --- | --- |
-| 伸びている動画を探す | `get_video_ranking`で候補を取得する。再生数の多さと最近の伸びを区別し、再生数・直近7日の再生数（`three_days_view_count`）・高評価数・コメント数のように名前で意味が伝わる指標で並べる。条件に使った登録者数や比較指標も結果に含める。ジャンルや話題で絞るときは、入力スキーマに`filters.keywords`があれば語を並べて渡す（各語をタイトル・タグ・チャンネル名のどれかに含む動画を全語ANDで返す）。トップレベルの`keyword`、`filters.keyword`・`filters.search`は無く、送ると断られる。尺は`min_duration_seconds`・`max_duration_seconds`（秒）で絞る。 |
+| 伸びている動画を探す | `get_video_ranking`で候補を取得する。再生数の多さと最近の伸びを区別し、再生数・直近7日の再生数（`three_days_view_count`）・高評価数・コメント数のように名前で意味が伝わる指標で並べる。条件に使った登録者数や比較指標も結果に含める。ジャンルや話題で絞るときは`filters.keywords`に語を並べて渡す（各語をタイトル・タグ・チャンネル名のどれかに含む動画を全語ANDで返す）。トップレベルの`keyword`、`filters.keyword`・`filters.search`は無く、送ると断られる。尺は`min_duration_seconds`・`max_duration_seconds`（秒）で絞る。複数の期間は`periods`、題名に含む語ごとの上位は`title_queries`で1回にまとめる。 |
 | 特定のチャンネルを深掘りする | 下の「チャンネルを特定して深掘りする」の順で進める。 |
 | 競合を比較する | 下の「競合・類似チャンネルを比較する」の順で進める。一覧で答えられる比較では各チャンネルの詳細を追加取得しない。 |
-| チャンネルの直近の投稿を調べる | `get_channel_videos`で読む。動画・ショート・ライブとも全期間の投稿が対象で、特定の投稿は`filters.video_ids`（11文字の動画ID、最大100件）で取れる。語で絞るときは`filters.keywords_contains`を使う。直近の再生の伸びは`seven_days_view_count`（直近7日間の再生数）で比べる。`get_video_ranking`の`three_days_view_count`は列名に反して直近7日間の再生数で、公開から3日間の再生数ではない。`get_channel_videos`には`three_days_view_count`が無い。 |
+| チャンネルの直近の投稿を調べる | `get_channel_videos`で読む。動画・ショート・ライブとも全期間の投稿が対象で、特定の投稿は`filters.video_ids`（11文字の動画ID、最大100件）で取れる。語で絞るときは`filters.keywords_contains`を使う。直近の再生の伸びは`seven_days_view_count`（直近7日間の再生数）で比べる。複数のチャンネルは`channel_ids`、各チャンネルの新しいN本は`limit_per_channel`、チャンネルごとに違う日付より前の投稿は`channel_windows`で1回にまとめる。`get_video_ranking`の`three_days_view_count`は列名に反して直近7日間の再生数で、公開から3日間の再生数ではない。`get_channel_videos`には`three_days_view_count`が無い。 |
 | 先週の登録者の増加数・増加率のランキングを求められた | `get_channel_ranking`の`metric`に`increase`（増加数）か`rate`（増加率。分母は現在の登録者数）を渡す。先週（日本時間の月曜〜日曜）の上位を返し、`filters`は`get_channels`と同じ条件で絞れる。`rate`で登録者数の範囲を指定しなければ1万人以上に絞られる。画面を表示できるクライアントではランキング画像がそのツールの画面に出るので、作り直さない。各チャンネルは返された`bazutte_url`（Bazutteの公開ページ）へリンクして答えに添えてよい。ランキングそのものの公開ページは無いので、URLを補って作らない。月ごとの順位は`get_subscriber_growth_report`で読む。 |
 | 月ごとの登録者の伸び率の上位を求められた | `get_subscriber_growth_report`で、Bazutteが公開している月ごとの登録者の伸び率レポートを読む。`month`は`YYYY-MM`（「先月」などは日本時間で直す。省略時は公開済みの最新の月）。前の月末からその月末までの伸び率の高い順に返る。公開していない月はエラーになり、公開済みの月を`available_months`で確かめられる。`report_url`はログイン不要の公開ページなので答えに添えてよい。先週の増加数・増加率のランキングは`get_channel_ranking`で読む。 |
-| チャンネルの登録者数・再生数の推移を求められた | `get_channel_detail`の入力に`history`があるサーバーでは、`sections: ["history"]`で読む。Web画面の「推移」の表と同じ値で、`monthly`（直近24か月、古い月から順）と`daily`（新しい日から順）の両方が返る。日別の日数は`history.days`で指定する（既定30日、最大365日。月別は常に24か月）。`monthly`は月内の最終記録日の値と月内の増減の合計、`daily`は前日の記録からの増減。記録の無い日・月は返らず、`null`は値を取得できていないことを示す。差を求めるときは使った2点の日付を添える。`history`が無いサーバーでは、推移はWeb画面（`bazutte_url`）で見られると伝え、`channel.metrics`（直近30日の増分）で答えられる範囲を示す。推移を返すツール名を推測して呼ばない。 |
-| 公開から時間が経っても伸び続けている投稿（長期再生）を求められた | `get_channel_detail`の`sections`に`long_term_posts`があるサーバーでは、`sections: ["long_term_posts"]`で読む。公開が30日より前の投稿のうち直近7日間に再生が増えたものを、種別（`kind`が`video`・`short`・`live`）ごとに`seven_days_view_count`（直近7日間の再生増）の多い順で最大10本ずつ返す。Web画面のチャンネル詳細「長期再生」タブと同じ内容で、集計時点は`refreshed_at`。`items`が空で`refreshed_at`が`null`なら、そのチャンネルに該当する投稿が無い。公開から時間が経った投稿の伸びを種別ごとにまとめて見るときはこちらを読む。`long_term_posts`が無いサーバーでは、長期再生はWeb画面で見られると伝え、`get_channel_videos`の`seven_days_view_count`で答えられる範囲を示す。 |
-| 動画の指標履歴や説明文を求められた | Bazutte MCPは動画ごとの指標履歴、公開後の日数別の伸び方、動画の説明文を返さない。推測したツール名や引数で呼ばず、`get_video_ranking`の期間別の増分で答えられる範囲を示す。 |
+| チャンネルの登録者数・再生数の推移を求められた | `get_channel_detail`の`sections: ["history"]`で読む。Web画面の「推移」の表と同じ値で、`monthly`（直近24か月、古い月から順）と`daily`（新しい日から順）の両方が返る。日別の日数は`history.days`で指定する（既定30日、最大365日。月別は常に24か月）。`monthly`は月内の最終記録日の値と月内の増減の合計、`daily`は前日の記録からの増減。記録の無い日・月は返らず、`null`は値を取得できていないことを示す。差を求めるときは使った2点の日付を添える。ほかのチャンネルの推移と比べるときは、チャンネルごとに呼び直さず`history.compare_channel_ids`で1回にまとめる（有料プランだけ）。2件以上のチャンネルの期間の伸び（登録者数・総再生数）だけなら、`get_channels`の`filters.channel_ids`と`period_growth`で1回にまとめる。 |
+| 公開から時間が経っても伸び続けている投稿（長期再生）を求められた | `get_channel_detail`の`sections: ["long_term_posts"]`で読む。公開が30日より前の投稿のうち直近7日間に再生が増えたものを、種別（`kind`が`video`・`short`・`live`）ごとに`seven_days_view_count`（直近7日間の再生増）の多い順で最大10本ずつ返す。Web画面のチャンネル詳細「長期再生」タブと同じ内容で、集計時点は`refreshed_at`。`items`が空で`refreshed_at`が`null`なら、そのチャンネルに該当する投稿が無い。公開から時間が経った投稿の伸びを種別ごとにまとめて見るときはこちらを読む。2件以上のチャンネルの長期再生は、`get_channel_videos`の`channel_ids`と`scope: long_term`で1回にまとめる。 |
+| 動画の概要欄（説明文）を求められた | 先に`get_channel_videos`か`get_video_ranking`で動画を探し、その行の値を書き換えずに`get_video_description`へ渡す。複数の動画は1本ずつ呼ばず`videos`で1回にまとめる。渡す項目と件数の上限はツールの説明に従う。内容はBazutteが最後に取り込んだ時点のもので、YouTubeの今の概要欄と違うことがある。 |
+| 公開後の初速（公開から数日の伸び方）を求められた | `get_video_ranking`か`get_channel_videos`の`fields`に`early_growth`を含める。既定の全項目には入らない。公開から決まった日数ごとの累計と、同じチャンネル・同じ種別の普段の値との倍率が返る。動画ごとに呼び直さず、一覧の1回で取る。日ごとの指標履歴そのものは返さないので、推測したツール名や引数で呼ばない。 |
 | キーワードの傾向を調べる | 下の「キーワードから調べる」の順で進める。YouTube全体の検索量と同一視しない。 |
+| 「Bazutteで保存した条件で」「いつもの条件で」と頼まれた | `get_saved_filters`で、利用者がBazutteの画面で保存した絞り込みの条件を読む（有料プランだけ。この確認はクレジットを使わない）。`labels`は画面の項目名なので、各ツールの`filters`へ置き換えてから使う。`url`はその条件で開いた一覧の画面で、答えに添えてよい。 |
 | チャンネル名の変更を調べる | 個別の履歴は`get_channel_title_changes`、週・月の件数と変更の種類は`get_channel_change_report`の`kind: renamed`。別チャンネルとの取り違えを避けるためIDも残す。 |
 | BAN・復旧の履歴を調べる | 個別の履歴は`get_banned_channels`、週・月の件数・理由・推移は`get_channel_change_report`の`kind: banned`、1チャンネルのBANリスクは`get_channel_detail`の`ban_risk`。現在のYouTubeでの状態や停止理由は、応答で確認できる範囲だけ説明する。 |
 | 次の企画を考える | まず関連する動画・競合のデータを取得する。繰り返し見られる傾向から企画案を作り、根拠、試す内容、結果を判断する指標を添える。タイトルだけで内容や人気の原因を断定しない。 |
@@ -37,7 +39,7 @@ description: BazutteのMCPでYouTubeの伸びている動画を探し、競合�
 
 ### ランキングのノイズを除く
 
-`get_video_ranking`の結果に依頼と関係の無い行が混ざったら、条件を足して取り直す。各引数は入力スキーマにある場合だけ使う。
+`get_video_ranking`の結果に依頼と関係の無い行が混ざったら、条件を足して取り直す。
 
 - `filters.keywords`は部分一致なので、短い語や一般的な語はドラマ・番組名など別の話題の動画も拾う。関係の無い動画が混ざったら、その語を`filters.keywords_does_not_contain`や`filters.channel_title_does_not_contain`で除く。
 - `filters.channel_profile_type`はBazutteによる運営者の分類で、`creator`にもテレビ局・事務所など企業のチャンネルが入ることがある。個人の投稿者だけを比べるときは、企業のチャンネル名を`filters.channel_title_does_not_contain`で除く。
@@ -48,13 +50,13 @@ description: BazutteのMCPでYouTubeの伸びている動画を探し、競合�
 ### チャンネルを特定して深掘りする
 
 1. チャンネルを特定する。利用者が示した`UC…`のID・`@handle`・チャンネルURLは、変換せずに`get_channels`の`filters.channel_ids`へ渡す（混在可、最大100件）。`not_found_ids`に返ったものは保存データに見つからなかったと伝える。ハンドルの一部しか分からなければ`filters.handle`と`handle_match: fuzzy`で探す。名前しか分からなければ`filters.title_contains`で探し、同名の切り抜きなどと取り違えていないか登録者数やハンドルで確かめる。現在名で見つからなければ`get_channel_title_changes`の`filters.old_title_contains`で旧名から探す。候補が複数残って絞れないときだけ選んでもらう。以降のツールの`channel_id`の渡し方は「条件を決めて取得する」に従う。
-2. `get_channel_detail`で概要、指標（直近30日の再生数・登録者数の増分と種別ごとの投稿数は`channel.metrics`）、キーワード、名前変更・BAN履歴、`ban_risk`を読む。サーバーが対応していれば、推移（`history`）と長期再生（`long_term_posts`）も同じ呼び出しの`sections`で選べる。一部だけ要るときは`sections`で選ぶ。関連チャンネルは関連度の計算が重く、`sections`を省いた既定では返らないことがあるため、要るときだけ`sections`に`related_channels`を明示する。
+2. `get_channel_detail`で概要、指標（直近30日の再生数・登録者数の増分と種別ごとの投稿数は`channel.metrics`）、キーワード、名前変更・BAN履歴、`ban_risk`を読む。推移（`history`）と長期再生（`long_term_posts`）も同じ呼び出しの`sections`で選べる。一部だけ要るときは`sections`で選ぶ。関連チャンネルは関連度の計算が重く、`sections`を省いた既定では返らないことがあるため、要るときだけ`sections`に`related_channels`を明示する。
 3. 投稿の一覧が要るときは`get_channel_videos`を使う。期間を省略すると全期間の投稿を対象にする。
 4. よく見られた投稿は`get_channel_videos`を`order.field: view_count`、最近伸びている投稿は`seven_days_view_count`の降順で取得する。普段より伸びた投稿（`hit_score`）は、利用者が求めたときだけ定義を添えて使う。
 
 ### 競合・類似チャンネルを比較する
 
-1. 比較相手が決まっていなければ、`get_similar_channels`の`channel_id`に元チャンネルを渡し、キーワードが似たチャンネルの関連度Top100（既定100件）から候補を選ぶ。元チャンネルの詳細も同時に要るときだけ、`get_channel_detail`の`sections`に`related_channels`を明示して使う。
+1. 比較相手が決まっていなければ、`get_similar_channels`の`channel_id`に元チャンネルを渡し、キーワードが似たチャンネルの関連度Top100（既定100件）から候補を選ぶ。元チャンネルが複数なら`channel_ids`で1回にまとめる。元チャンネルの詳細も同時に要るときだけ、`get_channel_detail`の`sections`に`related_channels`を明示して使う。
 2. 決まった相手は、`get_similar_channels`が返した`channel_id`や利用者が示したID・ハンドル・URLを`get_channels`の`filters.channel_ids`（最大100件）に並べ、1回で同じ指標を比べる。
 3. 相手の伸びている動画は、`get_video_ranking`の`filters.channel_ids`（最大100件）で絞る。入力スキーマが`UC…`のIDだけを受け付ける（`pattern`がある）場合は、ハンドルやURLしか分からない相手を先に`get_channels`でIDにする。見つからなかった相手が`warnings`に返ったら、その相手を除いた結果だと伝える。
 4. 種別（動画・ショート・ライブ）、対象期間、登録者規模をそろえて比べる。
@@ -63,14 +65,17 @@ description: BazutteのMCPでYouTubeの伸びている動画を探し、競合�
 
 1. `get_keyword_ranking`で急上昇（`usage_surge`）や定番（`most_used`）のキーワードを読む。対象は各カテゴリの上位100件だけで、`filters.keyword_contains`もその範囲の検索になる。0件なら「上位100件に該当がない」と伝え、YouTube全体に存在しないとは言わない。
 2. そのキーワードを使うチャンネルは`get_channels`の`filters.channel_keyword`（動画タグの完全一致）で探す。`get_channels`に`filters.keyword`・`filters.country`は無い。国で絞るときは`filters.country_equals`（YouTubeの国コード。例: `JP`）を使う。
-3. そのキーワードを含む動画は`get_video_ranking`の`filters.keywords`で探す。タイトルだけでなくタグとチャンネル名も対象になる。入力スキーマに`keywords`が無いサーバーでは`filters.title_contains`を使う。タグを確かめるときは`fields`に`tags`を含める。
-4. 自分や特定のチャンネルのキーワードは`get_channel_detail`の`keywords`で読む。
+3. そのキーワードを含む動画は`get_video_ranking`の`filters.keywords`で探す。タイトルだけでなくタグとチャンネル名も対象になる。タグを確かめるときは`fields`に`tags`を含める。
+4. 1つの語の期間のまとめ（投稿数の推移・公開7日の再生数・伸びたチャンネル・その語で投稿したチャンネルのBAN率）は`get_keyword_period_summary`で読む。「この語で動画を出すとどうか」「このジャンルは伸びているか・BANされやすいか」に使う。複数の語を比べるときは語ごとに呼ばず`keywords`に並べて1回で概要を取り、詳しく見る語だけ`keyword`で呼び直す。
+5. 自分や特定のチャンネルのキーワードは`get_channel_detail`の`keywords`で読む。2件以上のチャンネルのキーワードは`get_channels`の`filters.channel_ids`と`keywords`で1回にまとめる。
+
+`get_keyword_ranking`で期間・種類をまたいで比べるときは`selections`で1回にまとめる。`get_channels`で複数のジャンルのどれかに当てはまるチャンネルは`filters.channel_keyword_any`、語の組み合わせの比較は`filters.channel_keyword_patterns`、複数の名前ごとの検索は`filters.title_queries`で1回にまとめる。
 
 ### BANリスクとBAN・改名のレポート
 
 `ban_risk`は、開設からの期間・直近30日の総動画数の増加・改名・登録者の伸び・キーワードが似たチャンネルの直近3か月のBAN率から求めた段階で、違反の判定ではない。理由は`factors`（`direction`が`up`なら率を上げ、`down`なら下げる特徴）で読む。`status`が`unavailable`（未計算・取得失敗）なら判定できなかったと伝え、`not_published`（BAN済み・非公開）なら段階を出さない。どちらも段階や理由を推測で補わない。
 
-`get_channel_change_report`は`kind`（`banned`または`renamed`）が必須で、`period`は`week`（先週と前の週）・`month`（先月と前の月）・`quarter`（先月までの3か月と前の3か月）を比べる。数はすべてチャンネル数。`words`はキーワードに含まれる言葉ごとの割合と倍率の統計で、BAN・改名の理由ではない。`low_sample`の言葉は率がぶれやすいと添える。`words.status`が`not_ready`なら集計前か取得失敗なので、言葉の傾向は示さずにほかの集計だけを伝える。
+`get_channel_change_report`は`kind`（`banned`または`renamed`）が必須で、`period`は`week`（先週と前の週）・`month`（先月と前の月）・`quarter`（先月までの3か月と前の3か月）を比べる。`kind: banned`だけは`days7`・`days28`・`days90`・`days365`（前日までの直近N日とその前のN日）も選べ、`report_url`の公開ページと同じ値を返す。直近N日では`words`が無い（`not_ready`）。数はすべてチャンネル数。`words`はキーワードに含まれる言葉ごとの割合と倍率の統計で、BAN・改名の理由ではない。`low_sample`の言葉は率がぶれやすいと添える。`words.status`が`not_ready`なら集計前か取得失敗なので、言葉の傾向は示さずにほかの集計だけを伝える。
 
 BANと名前変更は1日1回、日本時間の昼〜夕方にその日の分が入る（BANの理由は16時半ごろに付く）。検知日は日付単位なので、「今日のBAN」は夕方まで件数がそろわない。日付を指定しない`get_banned_channels`・`get_channel_title_changes`は取り込みが終わった最新の日までを返し、`warnings`にその日付を示すので、結果に添える。1日100件前後あるため、件数・理由の内訳・推移は一覧を数えず`get_channel_change_report`の週・月で答える。
 
@@ -88,7 +93,13 @@ BANと名前変更は1日1回、日本時間の昼〜夕方にその日の分が
 
 投稿一覧の期間は依頼から読み取る（「先月」「今年」など）。指定がなければ期間を付けずに取得し、確認を待たない。
 
-呼び出し回数には1ユーザー単位の上限がある。`get_channel_videos`は毎分60回、`get_keyword_ranking`は毎分60回、`get_channels`・`get_channel_title_changes`・`get_channel_detail`・`get_similar_channels`は4つの合計で毎分60回。多数のチャンネルや動画を調べるときは、`channel_ids`でまとめて取得し、1件ずつの呼び出しを繰り返さない。
+### 並列に呼ばず、配列の引数で1回にまとめる
+
+呼び出し回数と同時実行数には1ユーザー単位の上限があり、値と対象のツールはサーバーのinstructionsとツールの説明に従う。語・チャンネル・動画・期間ごとに同じツールを並列で呼ぶと、重い集計が重なって`QUERY_TOO_EXPENSIVE`や`CAPACITY_EXCEEDED`になり、クレジットも呼んだ回数だけ使う。
+
+- 複数の語・ID・期間・動画は、各ツールの配列の引数（`channel_ids`・`keywords`・`videos`・`periods`など）に並べて1回で取る。使える引数と件数の上限はツールの説明に従い、無い引数を推測して送らない。
+- 配列の引数が無い組み合わせだけ、1回呼んで引数が通ることを確かめてから直列で呼ぶ。
+- 応答の`warnings`にまとめ方の案内があれば、それに従って呼び直す。
 
 ## 調査結果を使える形で返す
 
@@ -129,7 +140,7 @@ BANと名前変更は1日1回、日本時間の昼〜夕方にその日の分が
 
 認証・権限・利用枠のエラーでは同じ呼び出しを繰り返さず、原因に合う操作を案内する。認証エラーは使用中のクライアントで再認証する。Codexでは`codex mcp login bazutte`、Claude Codeでは`claude mcp login plugin:bazutte:bazutte`を案内し、ブラウザで接続を許可して新しい会話を開いてもらう。権限エラーはBazutteアカウントのMCP利用権限、利用枠の超過は返されたリセット日時を確認する。別のAIで同じ利用枠を回避しようとしない。
 
-同時実行数の上限など一時的な混雑が返された場合は、応答の案内に従って直列で再試行する。同じ重い呼び出しを並列で繰り返さない。
+同時実行数の上限など一時的な混雑（`CAPACITY_EXCEEDED`など）や`QUERY_TOO_EXPENSIVE`が返された場合は、並列の呼び出しを止め、応答の案内に従って配列の引数でまとめるか条件を絞ってから直列で再試行する。同じ重い呼び出しを並列で繰り返さない。
 
 `RESPONSE_TOO_LARGE`は応答が上限を超えたことを示し、同じ引数で繰り返しても解消しない。失敗した呼び出しも利用枠を消費するため、`suggested_request`があればそれを使い、なければ引数を絞って1回だけ再試行する。`get_channel_detail`では`sections`で必要なセクションだけを選ぶか、`keywords.filters.max_rank`・`related_channels.limit`で件数を絞る。一覧系のツールでは、全項目の依頼なら列を減らさず`limit`を半分にして`page`で続きを取り、それ以外の依頼なら必要な列だけを`fields`で選ぶ。
 

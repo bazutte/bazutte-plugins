@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.8 — 2026-12-04
+
+- Read video descriptions with `get_video_description`, early growth after publication with `fields: early_growth`, keyword period summaries with `get_keyword_period_summary`, and saved filters with `get_saved_filters`, instead of refusing requests for video descriptions or early growth.
+- Combine keywords, channels, videos, and periods into one call with the tools' array arguments instead of calling a tool in parallel, which can fail with `QUERY_TOO_EXPENSIVE` or `CAPACITY_EXCEEDED`.
+- Take per-minute call limits from the server instructions instead of listing them in the skill.
+- Read rolling 7/28/90/365-day ban reports from `get_channel_change_report`.
+- Remove fallbacks for older servers without channel history, long-running uploads, or `filters.keywords`.
+
 ## 0.9.7 — 2026-11-23
 
 - Use `get_channel_ranking` for last week's subscriber growth ranking and `get_subscriber_growth_report` for the published monthly subscriber growth report, and link the public pages they return.
