@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.9 — 2026-12-04
+
+- Find other channels a channel's audience also watches with `get_channel_audience` or `audience_channels` in `get_channel_detail`.
+- Read one aspect of a channel with `get_channel_keywords`, `get_channel_history`, `get_channel_posting_insights`, or `get_channel_ban_risk` instead of the full `get_channel_detail`.
+- Pass an exact channel name as `channel_id` when the tool accepts it, and ask the user to choose when the server returns `CHANNEL_AMBIGUOUS` instead of guessing.
+
 ## 0.9.8 — 2026-12-04
 
 - Read video descriptions with `get_video_description`, early growth after publication with `fields: early_growth`, keyword period summaries with `get_keyword_period_summary`, and saved filters with `get_saved_filters`, instead of refusing requests for video descriptions or early growth.

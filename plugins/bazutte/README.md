@@ -8,6 +8,7 @@ YouTube research, done with a single question to Claude. Claude answers with rea
 - See whether a video beat its channel's usual views, and by how much
 - Ride trends early with keywords that are starting to rise
 - Discover fast-growing competitors and sponsorship candidates
+- See which other channels a channel's audience also watches
 - Check a channel's name changes and ban history before you reach out
 
 For example: "Use Bazutte to find videos that beat their channel's usual views this week among channels like mine."

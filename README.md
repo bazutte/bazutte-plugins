@@ -46,7 +46,7 @@ Use Bazutte to find the 10 most viewed videos published yesterday.
 Use Bazutte to compare this channel with its competitors over the last 30 days.
 ```
 
-You can research video rankings, growing videos, early growth after publication, video descriptions, competitor and similar channels, recent uploads, keyword trends and period summaries, channel name changes, and ban history. You can also reuse filters saved on the Bazutte website. All tools are read-only.
+You can research video rankings, growing videos, early growth after publication, video descriptions, competitor and similar channels, other channels your audience also watches, a channel's history, posting times, and ban risk, recent uploads, keyword trends and period summaries, channel name changes, and ban history. You can name a channel by its URL, @handle, ID, or exact name. You can also reuse filters saved on the Bazutte website. All tools are read-only.
 
 ## Authentication and data
 
