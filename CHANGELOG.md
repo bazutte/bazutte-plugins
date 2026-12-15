@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.13 — 2026-12-16
+
+- Leave setup steps to the online guide, and ask users to reconnect from their client's connector screen after a sign-in error.
+
 ## 0.9.12 — 2026-12-16
 
 - List every Bazutte MCP tool with its arguments in the skill and README, generated from the server's tool definitions so the list stays in step with the server.
@@ -149,7 +153,7 @@
 
 ## 0.1.1 — 2026-10-03
 
-- Align client versions and add installation, authentication, and update guides.
+- Align client versions and add setup, authentication, and update guides.
 
 ## 0.1.0 — 2026-10-03
 

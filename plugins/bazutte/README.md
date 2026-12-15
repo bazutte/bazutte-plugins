@@ -16,15 +16,9 @@ YouTube research, done with a single question to Claude. Claude answers with rea
 
 For example: "Use Bazutte to find videos that beat their channel's usual views this week among channels like mine."
 
-## Install
+## Set up
 
-Just sign in with your Bazutte account to connect. In Claude Code, run:
-
-```text
-/plugin install bazutte --marketplace bazutte/bazutte-plugins
-```
-
-Then sign in to Bazutte when prompted. For Claude on the web, Codex, and ChatGPT, follow the setup guide at https://info.bazutte.com/en/mcp.
+Just sign in with your Bazutte account to connect. Step-by-step guides for Claude, Claude Code, Codex, and ChatGPT are at https://info.bazutte.com/en/mcp.
 
 ## What it runs and sends
 

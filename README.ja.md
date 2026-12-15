@@ -20,25 +20,6 @@ https://info.bazutte.com/mcp を読んで、Bazutteを導入して
 
 AIごとの詳しい手順: [info.bazutte.com/mcp](https://info.bazutte.com/mcp)
 
-<details>
-<summary>コマンドで導入する</summary>
-
-```bash
-# Codex
-codex plugin marketplace add bazutte/bazutte-plugins
-codex plugin add bazutte@bazutte-plugins
-codex mcp login bazutte
-
-# Claude Code
-claude plugin marketplace add bazutte/bazutte-plugins
-claude plugin install bazutte@bazutte-plugins
-claude mcp login plugin:bazutte:bazutte
-```
-
-更新は`codex plugin marketplace upgrade bazutte-plugins`、またはClaude Codeでは`claude plugin marketplace update bazutte-plugins`と`claude plugin update bazutte@bazutte-plugins`を実行し、新しい会話を始めます。
-
-</details>
-
 ## 質問の例
 
 ```text

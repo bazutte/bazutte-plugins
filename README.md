@@ -20,25 +20,6 @@ Then sign in to Bazutte in the browser window that opens.
 
 Step-by-step guides for each AI: [info.bazutte.com/en/mcp](https://info.bazutte.com/en/mcp).
 
-<details>
-<summary>Install with commands</summary>
-
-```bash
-# Codex
-codex plugin marketplace add bazutte/bazutte-plugins
-codex plugin add bazutte@bazutte-plugins
-codex mcp login bazutte
-
-# Claude Code
-claude plugin marketplace add bazutte/bazutte-plugins
-claude plugin install bazutte@bazutte-plugins
-claude mcp login plugin:bazutte:bazutte
-```
-
-To update, run `codex plugin marketplace upgrade bazutte-plugins`, or `claude plugin marketplace update bazutte-plugins` and `claude plugin update bazutte@bazutte-plugins`. Then start a new conversation.
-
-</details>
-
 ## What you can ask
 
 ```text
