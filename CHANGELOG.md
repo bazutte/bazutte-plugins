@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.9.12 — 2026-12-16
+
+- List every Bazutte MCP tool with its arguments in the skill and README, generated from the server's tool definitions so the list stays in step with the server.
+
+## 0.9.11 — 2026-12-16
+
+- Compare the channels you starred on Bazutte and their videos this week with `get_favorite_channels`.
+- Answer questions about what is new in Bazutte with `get_changelogs`.
+- Filter `get_channels` and `get_video_ranking` by estimated audience gender and age, estimated genre, personal share, and on-camera performers, and filter `get_channels` by `country`.
+- Continue a search by passing `next_request` as returned, and link the matching Bazutte page from `screen.url` while noting the conditions listed in `screen.unapplied`.
+- Rank yesterday's subscriber gains with `metric: daily` in `get_channel_ranking`.
+- Read audience country and language, channel attributes, links, and growth by video length in `get_channel_detail`.
+- Run saved filters through `search_request` from `get_saved_filters`.
+- Report credits with `remaining_credits` and `plan_credits` from `get_mcp_usage`.
+- Retry once with `suggested_request` after a fixable argument error, and once after a retryable timeout.
+- Drop notes that limited some tools to paid plans.
+
+## 0.9.10 — 2026-12-16
+
+- Simplify bundled files for the Claude plugin directory review.
+
 ## 0.9.9 — 2026-12-04
 
 - Find other channels a channel's audience also watches with `get_channel_audience` or `audience_channels` in `get_channel_detail`.
@@ -52,8 +73,7 @@
 ## 0.9.0 — 2026-11-07
 
 - Include an Apache License 2.0 `LICENSE` and add `license` and search `keywords` to both plugin manifests.
-- Add plugin icons for light and dark themes.
-- Add a plugin README and directory listing fields (icon, documentation, support, privacy policy, and terms URLs) to the Claude plugin manifest.
+- Add a plugin README and directory listing fields (documentation, support, privacy policy, and terms URLs) to the Claude plugin manifest.
 - Make English the default: `README.md` is English and the Japanese guide is `README.ja.md`.
 
 ## 0.8.6 — 2026-10-31

@@ -1,6 +1,6 @@
 {
   "name": "bazutte",
-  "version": "0.9.9",
+  "version": "0.9.12",
   "description": "Research the Japanese YouTube market just by asking Claude / Claudeに聞くだけで、日本のYouTube市場がわかる",
   "author": {
     "name": "Bazutte"
@@ -9,7 +9,7 @@
   "repository": "https://github.com/bazutte/bazutte-plugins",
   "license": "Apache-2.0",
   "keywords": ["youtube", "analytics", "research"],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://info.bazutte.com/en/mcp",
   "supportUrl": "https://forms.gle/L9ZQ757jkqdDA4dJ8",
   "privacyPolicyUrl": "https://info.bazutte.com/en/privacy",
