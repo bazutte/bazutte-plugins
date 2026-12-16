@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.15 — 2026-12-16
+
+- Match the skill's tool list to the Bazutte MCP server: update the arguments or titles of `get_channels`.
+
+## 0.9.14 — 2026-12-16
+
+- Match the skill's tool list to the Bazutte MCP server: update the arguments or titles of `get_banned_channels`, `get_channel_audience`, `get_channel_ban_risk`, `get_channel_posting_insights`, `get_channel_ranking`, `get_keyword_period_summary`, `get_saved_filters`.
+
 ## 0.9.13 — 2026-12-16
 
 - Leave setup steps to the online guide, and ask users to reconnect from their client's connector screen after a sign-in error.
