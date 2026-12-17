@@ -27,10 +27,6 @@ The plugin adds a research skill and queries Bazutte's stored data. It cannot ed
 
 Clients supporting MCP Apps can show video lists, channel cards and trend charts. The same calls also return text for clients without these views.
 
-<!-- BEGIN GENERATED MCP TOOLS -->
-It provides 22 tools: `get_mcp_usage`, `get_video_ranking`, `get_channels`, `get_channel_detail`, `get_channel_title_changes`, `get_banned_channels`, `get_keyword_ranking`, `get_channel_videos`, `get_channel_change_report`, `get_similar_channels`, `get_channel_ranking`, `get_subscriber_growth_report`, `get_keyword_period_summary`, `get_video_description`, `get_saved_filters`, `get_favorite_channels`, `get_channel_keywords`, `get_channel_history`, `get_channel_posting_insights`, `get_channel_ban_risk`, `get_channel_audience`, `get_changelogs`.
-<!-- END GENERATED MCP TOOLS -->
-
 When you ask a question, your AI client sends tool arguments such as a keyword, channel URL or date range to the Bazutte MCP server. Bazutte uses OAuth to sign you in and records each call to count usage. The plugin does not read your files or send your full conversation to Bazutte.
 
 This is not an official YouTube plugin. YouTube is a trademark of Google LLC.

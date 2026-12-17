@@ -182,34 +182,3 @@ Bazutteの新機能や変更日は無料の`get_changelogs`で確認する。期
 `get_channel_detail`は応答が大きいと一部を省く。日別の推移は30日を超えた古い日から省き、次にキーワードと関連チャンネルを末尾から省く。必要な項目だけを`sections`に指定できる。各項目の`truncated`が`true`なら、空の配列でも0件とは限らない。続きが必要な場合だけ、前述の条件に従って`next_request`を使う。`CHANNEL_NOT_FOUND`と`CHANNEL_AMBIGUOUS`はクレジットを使わない。毎分の呼び出し回数には含まれるので、再検索の前にIDを確かめる。
 
 ツールを使えなければ、データを取得できていないと伝える。結果の代わりに架空の応答や数値を出さない。OAuth認証は利用者本人が行い、トークンやパスワードを会話へ貼るよう求めない。Bazutteへの接続許可を、YouTubeアカウントの操作権限や非公開アナリティクスの取得許可と同一視しない。導入・利用条件・データ共有・接続解除の案内は配布元のREADMEで確認する。
-
-## ツールの一覧
-
-<!-- BEGIN GENERATED MCP TOOLS -->
-サーバーが公開するツールは次の22本。引数の意味・値・上限は各ツールの入力スキーマと説明を正とする。
-
-| ツール | 内容 | 引数 |
-| --- | --- | --- |
-| `get_mcp_usage` | クレジット残高の確認 | なし |
-| `get_video_ranking` | 動画ランキングの検索 | `data_generation`, `export`, `fields`, `filters`, `include_report`, `limit`, `order`, `page`, `period`, `periods`, `title_queries`, `video_type` |
-| `get_channels` | チャンネル一覧の検索 | `export`, `fields`, `filters`, `include_report`, `keywords`, `limit`, `order`, `page`, `period_growth`, `verbosity` |
-| `get_channel_detail` | チャンネル詳細の取得 | `audience_channels`, `channel_id`, `channel_summary_only`, `fields`, `history`, `include_report`, `keywords`, `links`, `related_channels`, `sections`, `status_changes`, `title_changes` |
-| `get_channel_title_changes` | チャンネル名の変更履歴の検索 | `fields`, `filters`, `include_report`, `limit`, `order`, `page` |
-| `get_banned_channels` | チャンネルのBAN・復旧履歴の検索 | `fields`, `filters`, `include_report`, `limit`, `order`, `page` |
-| `get_keyword_ranking` | キーワードランキングの検索 | `fields`, `filters`, `include_report`, `limit`, `order`, `page`, `period`, `selections`, `trend_type`, `video_type` |
-| `get_channel_videos` | チャンネルの動画・ショート・ライブの取得 | `channel_id`, `channel_ids`, `channel_windows`, `end_date`, `fields`, `filters`, `include_report`, `kind`, `limit`, `limit_per_channel`, `order`, `page`, `per_kind`, `scope`, `start_date` |
-| `get_channel_change_report` | BAN・チャンネル名変更の分析レポートの取得 | `include_report`, `kind`, `period`, `word_limit` |
-| `get_similar_channels` | 類似チャンネルの取得 | `channel_id`, `channel_ids`, `fields`, `filters`, `include_report`, `limit`, `order`, `page`, `size_match` |
-| `get_channel_ranking` | 登録者の増加数・増加率ランキング | `filters`, `limit`, `metric`, `page` |
-| `get_subscriber_growth_report` | 月ごとの登録者の伸び率レポートの取得 | `include_report`, `limit`, `month`, `page` |
-| `get_keyword_period_summary` | キーワードごとの投稿・再生動向とBAN率 | `channel_type`, `days`, `include_report`, `keyword`, `keywords`, `sections`, `suggestions` |
-| `get_video_description` | 動画の概要欄 | `channel_id`, `include_report`, `kind`, `published_at`, `video_id`, `videos` |
-| `get_saved_filters` | 保存した条件と最近使った条件の取得 | `channel_id`, `kind`, `screen_type` |
-| `get_favorite_channels` | お気に入りのチャンネルの伸び | `sort`, `video_sort` |
-| `get_channel_keywords` | チャンネルのキーワードの取得 | `channel_id`, `channel_summary_only`, `include_report`, `keywords` |
-| `get_channel_history` | チャンネルの推移の取得 | `channel_id`, `channel_summary_only`, `history`, `include_report` |
-| `get_channel_posting_insights` | 投稿時間・種類・動画の長さ別の再生傾向 | `channel_id`, `channel_summary_only`, `include_report` |
-| `get_channel_ban_risk` | チャンネルの推定BANリスクとBAN・復旧履歴 | `channel_id`, `channel_summary_only`, `include_report`, `status_changes` |
-| `get_channel_audience` | 視聴者の重なりを推定したチャンネルの一覧 | `audience_channels`, `channel_id`, `channel_summary_only`, `include_report` |
-| `get_changelogs` | Bazutteの更新情報 | `category`, `keyword`, `limit`, `page`, `since`, `until` |
-<!-- END GENERATED MCP TOOLS -->

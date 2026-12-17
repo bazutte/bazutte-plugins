@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.23 — 2026-12-18
+
+- The skill no longer lists every tool; Claude reads the tool list and arguments from the Bazutte MCP server.
+
 ## 0.9.22 — 2026-12-18
 
 - Match the skill's tool list to the Bazutte MCP server: update the arguments or titles of `get_channel_detail`.

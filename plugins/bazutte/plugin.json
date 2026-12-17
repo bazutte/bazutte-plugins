@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bazutte",
-  "version": "0.9.22",
+  "version": "0.9.23",
   "description": "Compare YouTube channels, video rankings and keyword trends in Japan",
   "author": {
     "name": "Bazutte"
