@@ -1,7 +1,7 @@
 {
   "name": "bazutte",
-  "version": "0.9.15",
-  "description": "Research the Japanese YouTube market just by asking Claude / Claudeに聞くだけで、日本のYouTube市場がわかる",
+  "version": "0.9.22",
+  "description": "Compare YouTube channels, video rankings and keyword trends in Japan",
   "author": {
     "name": "Bazutte"
   },

@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.9.22 — 2026-12-18
+
+- Match the skill's tool list to the Bazutte MCP server: update the arguments or titles of `get_channel_detail`.
+
+## 0.9.21 — 2026-12-17
+
+- Match the skill's tool list to the Bazutte MCP server: update the arguments or titles of `get_channel_history`, `get_channel_keywords`.
+
+## 0.9.20 — 2026-12-17
+
+- The research skill now guides you through comparing competitors, deciding whether to enter a genre, and checking estimated ban risk alongside recorded bans and restorations.
+
+## 0.9.19 — 2026-12-17
+
+- Research answers now account for missing observations and abrupt changes, with text summaries alongside optional MCP Apps views.
+
+## 0.9.18 — 2026-12-17
+
+- Match the skill's tool list to the Bazutte MCP server: update the arguments or titles of `get_channel_audience`, `get_channel_ban_risk`, `get_channel_posting_insights`, `get_saved_filters`.
+
+## 0.9.17 — 2026-12-16
+
+- Match the skill's tool list to the Bazutte MCP server: update the arguments or titles of `get_channels`, `get_video_ranking`.
+
+## 0.9.16 — 2026-12-16
+
+- Match the skill's tool list to the Bazutte MCP server: update the arguments or titles of `get_similar_channels`.
+
 ## 0.9.15 — 2026-12-16
 
 - Match the skill's tool list to the Bazutte MCP server: update the arguments or titles of `get_channels`.
